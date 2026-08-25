@@ -1,0 +1,63 @@
+langfuse:
+  base_url: https://us.cloud.langfuse.com
+  public-key:
+  secret-key:
+
+spring:
+  main:
+  #ghi đè các Bean đã được định nghĩa.
+    allow-bean-definition-overriding: true
+  application:
+    name: Demo22082026
+
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration
+
+  # kích hoạt hệ thống giám sát Observability cho Spring AI
+  ai:
+    chat:
+      observations:
+        include-prompt: true
+        log-prompt: true
+        include-completion: true
+        log-completion: true
+      client:
+        observations:
+          include-prompt: true
+          log-prompt: true
+          include-completion: true
+          log-completion: true
+    openai:
+      api-key:
+      chat:
+      # tắt chế độ ChatOpenAI mặc định của Spring AI để sử dụng Langchain4j
+        enabled: false
+      base-url: https://openrouter.ai/api/v1
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key:
+      base-url: https://openrouter.ai/api/v1
+      model-name: google/gemma-3-12b-it
+
+# cấu hình tracing gửi về Langfuse qua OpenTelemetry
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+#      endpoint: http://localhost:3000/api/public/otel/v1/traces
+      transport: http 
+      endpoint: https://us.cloud.langfuse.com/api/public/otel/v1/traces
+      headers:
+#        Authorization: "Basic cGstbGYtODlkZTQ0MmEtOTliNi00YTEyLWI1MmYtYmZkY2UzY2MyY2FkOnNrLWxmLTRmMmNhNjdkLTUyNjYtNGFlMi1iNjIzLWZlMjllNzJiNzkwMQ=="
+        Authorization: "Basic "
+
